@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lista de regalos</title><meta name="description" content="Una lista de regalos para un intercambio navideño. Cada regalo tiene nombre, nota, precio aproximado y un botón para ver el producto en la tienda. Encabezado rojo con regalos dibujados. Parecida a una wishlist o mesa de regalos."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style id="css">
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150a0d);--ink:light-dark(#22161a,#f7eeef);--mute:light-dark(#6e5a5f,#bca8ad);--red:light-dark(#b0172f,#7a0f22);--card:light-dark(#fff,#211217);--line:light-dark(#ecdfe1,#3b2329);--gold:#f3b33d;--soft:light-dark(#fbf1f2,#2a161c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+button,input{font:inherit}
+button{cursor:pointer;border-radius:999px;min-height:44px;padding:0 18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--red);color:#fff}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+.kick{margin:0 0 10px;font-weight:600;color:var(--gold)}
+#hname{font-size:clamp(34px,6vw,52px)}
+#hmsg{margin:16px 0 0;font-size:17px;max-width:34em;opacity:.95}
+.hint{margin:14px 0 0;font-size:14px;opacity:.8}
+.me{position:relative;margin:0 auto;width:min(100%,260px)}
+.me img{display:block;width:100%;height:auto;aspect-ratio:288/400;object-fit:cover;object-position:50% 15%;border-radius:999px 999px 24px 24px;border:5px solid #fff;background:#82cbf6;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.me .bow{position:absolute;width:38%;right:-10%;bottom:-6%;transform:rotate(8deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+@media(max-width:640px){#top .wrap{grid-template-columns:1fr;padding-top:28px}#art{order:-1;width:200px;margin:0 auto 8px}}
+</style>
+<header id="top"><div class="wrap"><div><p class="kick">Intercambio navideño</p><h1 id="hname">Lista de regalos de David</h1><p id="hmsg">Aquí están algunas ideas. Escoge la que quieras, ¡gracias!</p><p class="hint">Los links son solo de referencia: cómpralo donde te quede mejor.</p></div>
+<div id="art"><figure class="me"><img src="david.jpg" alt="David" width="288" height="512"><svg class="bow" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="52" width="92" height="62" rx="4" fill="#f3b33d"/><rect x="8" y="38" width="104" height="20" rx="4" fill="#ffd36e"/><rect x="52" y="38" width="16" height="76" fill="#fff"/><ellipse cx="48" cy="30" rx="15" ry="8" fill="#fff" transform="rotate(-22 48 30)"/><ellipse cx="72" cy="30" rx="15" ry="8" fill="#fff" transform="rotate(22 72 30)"/><circle cx="60" cy="36" r="6" fill="#e9e1dc"/></svg></figure></div></div></header>
+<style>
+main{padding:32px 0 48px}
+.lh{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.lh h2{font-size:30px}
+#cnt{color:var(--mute);font-size:15px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gift{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gift.fav{border-color:var(--red);background:var(--soft)}
+.gb{flex:1}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.gift h3{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.note{margin:8px 0 0;color:var(--ink)}
+.meta{margin:8px 0 0;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.buy{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+.buy:hover{filter:brightness(1.1)}
+.empty{padding:36px 20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button{min-height:40px;padding:0 14px;font-size:14px}
+.ctl .del{color:var(--red)}
+button:disabled{opacity:.4;cursor:default}
+</style>
+<style>
+footer{border-top:1.5px solid var(--line);padding:24px 0 48px;color:var(--mute);font-size:14px}
+.err{color:var(--red)}
+</style>
+<main><div class="wrap">
+<div class="lh"><h2>Ideas</h2><span id="cnt"></span></div>
+<ul id="list"></ul>
+<p id="emp" class="empty">Cargando la lista…</p>
+</div></main>
+<footer><div class="wrap"><p>Esta lista se actualiza sola: vuelve cuando quieras para ver lo nuevo.</p></div></footer>
+<script>{
+/* ====== CONFIGURA AQUÍ ====== */
+const CONFIG={
+  // Pega el link de tu Google Sheet (o solo su ID). La hoja debe estar compartida como
+  // "Cualquier persona con el enlace: Lector".
+  sheet:'https://docs.google.com/spreadsheets/d/1zoVyxDS26bG_5gxn6dSavHMg1IMZuct_pMUncuXFGlM/edit?usp=sharing',
+  titulo:'Lista de regalos de Davicito',
+  mensaje:'Aquí están algunas ideas. Escoge la que quieras, ¡gracias!'
+};
+/* ============================ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+const price=p=>{p=(p||'').trim();if(!p)return'';const n=p.replace(/[$,\s]/g,'');return /^\d+(\.\d+)?$/.test(n)?'$'+Number(n).toLocaleString('es-MX')+' aprox.':p};
+const key=h=>h.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function link(v){v=(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return u.hostname.includes('.')?u.href:''}catch(e){return''}}
+function csv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function items(rows){if(!rows.length)return[];const h=rows[0].map(key);const col=(...n)=>h.findIndex(x=>n.includes(x));const ci={n:col('regalo','nombre'),l:col('link','url'),p:col('precio'),o:col('nota','notas'),f:col('favorito','el que mas quiero')};const g=(r,i)=>i>-1?(r[i]||'').trim():'';return rows.slice(1).map(r=>({name:g(r,ci.n),link:link(g(r,ci.l)),price:g(r,ci.p),note:g(r,ci.o),fav:/^(si|sí|x|1|true|verdadero)$/i.test(g(r,ci.f))})).filter(x=>x.name)}
+function render(list){list.sort((a,b)=>b.fav-a.fav);$('list').innerHTML=list.map(g=>{const m=[price(g.price),host(g.link)].filter(Boolean).map(esc).join(' · ');return `<li class="gift${g.fav?' fav':''}"><div class="gb">${g.fav?'<span class="tag">El que más quiero</span>':''}<h3>${esc(g.name)}</h3>${g.note?`<p class="note">${esc(g.note)}</p>`:''}${m?`<p class="meta">${m}</p>`:''}</div>${g.link?`<a class="buy" href="${esc(g.link)}" target="_blank" rel="noopener noreferrer">Ver regalo</a>`:''}</li>`}).join('');$('cnt').textContent=list.length?(list.length===1?'1 regalo':list.length+' regalos'):'';$('emp').hidden=list.length>0;$('emp').textContent='Todavía no hay regalos en la lista. Vuelve pronto.'}
+const id=(CONFIG.sheet.match(/\/d\/([\w-]{20,})/)||[])[1]||(/^[\w-]{20,}$/.test(CONFIG.sheet)?CONFIG.sheet:'');
+$('hname').textContent=CONFIG.titulo;$('hmsg').textContent=CONFIG.mensaje;document.title=CONFIG.titulo;
+async function load(){if(!id){$('emp').textContent='Falta pegar el link de tu Google Sheet en CONFIG.sheet (dentro de index.html).';$('emp').classList.add('err');return}try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();if(/^\s*</.test(t))throw 0;render(items(csv(t)))}catch(e){if(!$('list').children.length){$('emp').hidden=false;$('emp').textContent='No se pudo cargar la lista. Intenta recargar la página en un momento.'}}}
+load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}</script>
+</body></html>
